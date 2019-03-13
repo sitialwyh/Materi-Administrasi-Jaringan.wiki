@@ -96,3 +96,46 @@ Lalu sesuaikan konfigurasi seperti dibawah ini
       www IN A 192.168.5.5
 
 Sesudah itu save konfigurasinya dengan **ctrl+x** kemudian ketik **y** dan **enter**.
+
+_Lalu Konfigurasi Hosts Server_
+Sesuaikan konfigurasinya seperti dibawah ini
+
+     127.0.0.1 localhost
+     192.168.5.5 bem.poltektedc.org
+     # The following lines are desirable for IPv6 capable hosts
+     ::1 localhost ip6-localhost ip6-loopback
+     ff02::1 ip6-allnodes
+     ff02::2 ip6-allrouters
+
+Sesudah itu save konfigurasinya dengan **ctrl+x** kemudian ketik **y** dan **enter**.
+
+_Restart Service Bind9 dan Network Interfaces_
+**/etc/init.d/bind9 restart**
+**/etc/init.d/networking restart**
+
+## Testing DNS Server
+Lalu mencoba DNS Server yang telah dibuah dengan perintah nslookup
+
+**nslookup bem.poltektedc.org**
+
+Jika berhasil maka hasilnya akan seperti dibawah ini
+
+   Server: 192.168.5.5
+
+   Address: 192.168.5.5#53
+
+   Name: bem.poltektedc.org
+
+   Address: 192.168.5.5
+
+Kita mencoba **nslookup** lagi dengan menggunakan IP Address
+
+**nslookup 192.168.5.5**
+
+Jika berhasil makan hasilnya akan sama seperti dibawah
+
+   Server: 192.168.5.5
+
+   Address: 192.168.5.5#53
+
+   5.5.168.192.in-addr.arpa name = bem.poltektedc.org.
