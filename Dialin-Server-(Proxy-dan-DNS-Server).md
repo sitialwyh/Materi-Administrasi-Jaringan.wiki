@@ -141,3 +141,69 @@ Jika berhasil makan hasilnya akan sama seperti dibawah
     Address: 192.168.5.5#53
 
     5.5.168.192.in-addr.arpa name = bem.poltektedc.org.
+
+
+## Konsep Proxy Server
+
+Proxy merupakan pihak ketiga yang berdiri ditengah-tengah antara kedua pihak yang saling berhubungan dan berfungsi sebagai perantara. Secara prinsip pihak pertama dan pihak kedua tidak secara langsung berhubungan, akan tetapi masing-masing berhubungan dengan perantara yaitu proxy server.
+
+## Prinsip Kerja Proxy Server
+
+Prinsip kerja proxy server sangatlah sederhana, saat user menggunakan layanan suatu proxy lalu meminta file atau data yang terdapat di public server (internet) maka proxy akan meneruskannya ke internet jadi seolah-olah proxy tersebut yang memintanya. Dan saat proxy server telah mendapatkan apa yang diminta oleh user, proxy akan memberikan respon kepada user jadi seolah-olah dialah public servernya.
+
+## Installasi dan Konfigurasi Proxy Server
+
+_Intalasi Squid Proxy_
+
+**apt-get install squid 3**
+
+_Konfigurasi Squid Proxy_
+
+**nano /etc/squid/squid.conf**
+
+Lalu tekan **ctrl+w** lalu ketikan **cache_mgr** lalu ubah **cache_mgr [namadomain]**
+
+Lalu tekan **ctrl+w** lalu ketikan **visible_hostname** lalu ubah **visible_hostname [namadomain]**
+
+Lalu tekan **ctrl+w** lalu ketikan **cache_dir ufs /var** lalu hapus tanda **#**
+
+Lalu tekan **ctrl+w** lalu ketikan **cache_mem** lalu ubah **cache_mem 512 mb**
+
+Lalu tekan **ctrl+w** lalu ketikan **http_access deny all** lalu hapus **#**
+
+Lalu tekan **ctrl+w** lalu ketikan **acl CONNECT** lalu tambahkan dibawahnya
+
+     acl local src 192.168.5.0/24 -> (sesuaikan dengan IP Server Network Anda)
+     acl blokir dstdomain "/etc/squid3/blokir"
+     acl blokkey url_regex -i "/etc/squid3/kata.txt"
+     http_access deny blokir
+     http_access deny blokkey
+     http_access allow local
+
+Sesudah itu save konfigurasinya dengan **ctrl+x** ketik **y** kemudian Enter.
+
+_Membuat List Situs Blokir_
+Lalu masuk kedirektori Home buat sebuah file text untuk membuat list situs yang ingin diblokir 
+
+**nano /home/user/**
+ 
+**nano kata.txt**
+
+Lalu isikan situs yang ingin diblokir 
+
+Sesudah itu save konfigurasinya dengan **ctrl+x** ketik **y** kemudian Enter.
+
+## Testing Proxy Server
+
+_Restart Service Squid Proxy_
+
+**/etc/init.d/squid restart **
+
+_Setting Browser_
+
+     Buka browsernya lalu ke setting Proxy
+     Pilih yang manual configuration 
+     Lalu masukan IP Server dan Port Squid Proxy
+
+Contoh IP Server 192.168.5.5 Port 3128
+Sesudah disetting coba buka situs yang tadi telah diblokir diserver apakah terblokir atau tidak.
