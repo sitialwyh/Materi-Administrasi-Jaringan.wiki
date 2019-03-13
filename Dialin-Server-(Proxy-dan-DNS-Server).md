@@ -120,13 +120,14 @@ Lalu mencoba DNS Server yang telah dibuah dengan perintah nslookup
 
 Jika berhasil maka hasilnya akan seperti dibawah ini
 
-   Server: 192.168.5.5
 
-   Address: 192.168.5.5#53
+     Server: 192.168.5.5
 
-   Name: bem.poltektedc.org
+     Address: 192.168.5.5#53
 
-   Address: 192.168.5.5
+     Name: bem.poltektedc.org
+
+     Address: 192.168.5.5
 
 Kita mencoba **nslookup** lagi dengan menggunakan IP Address
 
@@ -134,8 +135,9 @@ Kita mencoba **nslookup** lagi dengan menggunakan IP Address
 
 Jika berhasil makan hasilnya akan sama seperti dibawah
 
-   Server: 192.168.5.5
 
-   Address: 192.168.5.5#53
+    Server: 192.168.5.5
 
-   5.5.168.192.in-addr.arpa name = bem.poltektedc.org.
+    Address: 192.168.5.5#53
+
+    5.5.168.192.in-addr.arpa name = bem.poltektedc.org.
