@@ -130,4 +130,6 @@ Ubah ServerName dengan domain atau IP Server.
 
 Hilangkan **#** pada DefaultRoot. Sesudah itu save konfigurasinya dengan **ctrl+x** kemudian **y** dan **enter**. 
 
+Buat file konfigurasi untuk mengaktifkan SFTP pada folder **conf.d/.nano /etc/proftpd/conf.d/sftp.conf**
 
+Konfigurasinya hampir sama dengan Apache, kalau sudah terbiasa mengkonfigurasi Apache maka ini akan jadi sangat mudah, kalau belum pernah pun juga akan mudah.
