@@ -197,7 +197,7 @@ Sesudah itu save konfigurasinya dengan **ctrl+x** ketik **y** kemudian Enter.
 
 _Restart Service Squid Proxy_
 
-**/etc/init.d/squid restart **
+     /etc/init.d/squid restart
 
 _Setting Browser_
 
