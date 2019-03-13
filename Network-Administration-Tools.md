@@ -62,7 +62,7 @@ Tools yang digunakan dalam Administrasi Jaringan yaitu :
 7. DHCP adalah protokol client-server yang digunakan untuk memberikan alamat IP kepada komputer client/ perangkat jaringan secara otomatis.
 
 ## Instalasi Tools
-a. Ubuntu Server 16.04
+a. Ubuntu Server 16.04 <br>
 b. Intallasi Ubuntu Server 16.04 
 
 Langkah pertama adalah memasukan DVD installer Ubuntu Server 16.04 kedalam komputer. Ubah setting bios anda supaya prioritas device boot memilih DVD lebih dulu dibandingkan harddisk. Apabila anda menggunakan VM, anda bisa menggunakan file iso yang sudah anda unduh tanpa harus menuliskan terlebih dahulu ke DVD.Beberapa sistem virtualisasi memiliki opsi tambahan untuk mengaktifkan file ISO yang sudah anda pilih agar dimount oleh VM.
@@ -90,3 +90,9 @@ Langkah pertama adalah memasukan DVD installer Ubuntu Server 16.04 kedalam kompu
 21. Instalasi Selesai Instalasi selesai, keluarkan DVD installer Ubuntu Server atau unmount ISO dari VM Ubuntu Server anda. Pilih continue. Installer akan melakukan kegiatan bersih-bersih file installer sebelum reboot.
 22. Menu Boot Loader Komputer akan boot dari harddisk setelah DVD / iso kita unmount. Anda bisa membiarkan menu boot loader untuk memilih opsi default.
 23. Login Prompt Ubuntu Server 16.04
+
+Updating Installasi dan Pemeriksaan Service
+<br>
+Untuk update package gunakan perintah dibawah ini : 
+<br>
+**apt-get update**
