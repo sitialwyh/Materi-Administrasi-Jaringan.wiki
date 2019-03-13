@@ -7,7 +7,7 @@ _Konfigurasi IP Address_
 
 **nano /etc/network/interfaces**
 
-_Isikan konfigurasi IP Address seperti dibawah ini : _
+Isikan konfigurasi IP Address seperti dibawah ini 
 
 **#The primary network interface**
 
@@ -43,13 +43,13 @@ _Konfigurasi File_
 
 Isilah konfigurasi IP Address seperti dibawah ini
 
-zone "bem.poltektedc.org" {
+      zone "bem.poltektedc.org" {
 
       type master;
 
       file "/etc/bind/db.1";
 
- };
+      };
 
 Sesudah itu save konfigurasinya dengan **ctrl+x** kemudian ketik **y** dan **enter**.
 
@@ -62,23 +62,37 @@ _Copykan file db.local ke db.1 dan db.127 ke db.2_
 _Lalu konfigurasi File db.1_
 
 **nano db.1**<br>
+
 Lalu sesuaikan konfigurasi seperti dibawah ini
 
-;
-  ; BIND data file for local loopback interface
-  ;
-  $TTL 604800
-  @ IN SOA bem.poltektedc.org. root.bem.poltektedc.org. (
-           2         ; Serial
-      604800         ; Refresh
-       86400         ; Retry
-     2419200         ; Expire
-      604800 )       ; Negative Cache TTL
-  ;
+      ;
 
-  @ IN NS bem.poltektedc.org.
-  IN A 192.168.5.5
-  IN A 192.168.5.5
-  www IN A 192.168.5.5
+      ; BIND data file for local loopback interface
+
+      ;
+
+      $TTL 604800
+
+      @ IN SOA bem.poltektedc.org. root.bem.poltektedc.org. (
+
+           2         ; Serial
+
+      604800         ; Refresh
+
+       86400         ; Retry
+
+     2419200         ; Expire
+
+      604800 )       ; Negative Cache TTL
+
+      ;
+
+      @ IN NS bem.poltektedc.org.
+
+      IN A 192.168.5.5
+
+      IN A 192.168.5.5
+
+      www IN A 192.168.5.5
 
 Sesudah itu save konfigurasinya dengan **ctrl+x** kemudian ketik **y** dan **enter**.
