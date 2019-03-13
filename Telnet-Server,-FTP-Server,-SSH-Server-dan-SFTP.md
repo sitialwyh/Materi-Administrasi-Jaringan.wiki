@@ -81,3 +81,53 @@ Setelah itu restart service vsftpd dengan perintah berikut
 
 **/etc/init.id/vsftpd restart**.
 
+## Testing FTP Server
+
+Buka web browser lalu ketikkan 
+
+**ftp://domain_anda atau ftp://no_IP**
+
+Masukkan username dan password user yang telah dibuat sebelumnya, jika berhasil maka bisa masuk ke dalam home user tersebut.
+
+## Konsep SSH Server
+
+SSH, atau Secure Shell, merupakan protokol administrasi remote yang memperbolehkan pengguna untuk mengontrol dan memodifikasi server remote mereka melalui internet. Layanan tersebut dibuat sebagai pengganti yang aman untuk Telnet yang tidak dienkripsi dan menggunakan teknik kriptografi untuk memastikan semua komunikasi yang masuk dan keluar dari server remote terjadi secara terenkripsi. Layanan tersebut juga menyediakan mekanisme untuk mengautentikasi pengguna remote, mentranfer input dari klien ke host, dan mengirimkan hasilnya (output) kembali ke klien.
+
+## Installasi dan Konfigurasi SSH Server
+
+Secara default SSh sudah terinstall pada Ubuntu Server, jika belum maka gunakan perintah seperti dibawah ini
+
+**apt-get install openssh-server**
+
+       $ sudo apt-get install ssh
+       $ sudo nano /etc/ssh/sshd_config
+
+_Mengubah port default SSH Server_
+
+       nano /etc/ssh/sshd_config
+       Port 4012 #baris 5 PermitRootLogin no #baris 28
+
+Tujuan dari itu adalah supaya user root tidak diperbolehkan login pada SSH. Kemudian restart SSHnya.
+
+**/etc/init.d/ssh restart**
+
+Setelah itu langsung dicoba dari SIS client. 
+
+## Konsep SFTP
+
+ SFTP ini sama seperti FTP yaitu sebagai metode yang digunakan untuk mentransfer file atau berbagai data melalui sebuah jaringan. Hanya saja SFTP ini mentransfer file melalui SSH dan tentunya menggunakan port dari ssh yaitu 22. Sesuai dengan nama nya yaitu SFTP (Secure File Transfer Protocol) dikarenakan protocol ini dirancang untuk melakukan manajemen file, transfer file dan fungsi akses lain yang lebih aman dari protocol sebelumnya yaitu FTP. Jika kalian tahu, SFTP ini adalah kombinasi dari FTP dan SCP, sehingga terdapat kombinasi fleksibilitas FTP dan keamanan SCP.
+
+## Installasi dan Konfiguasi SFTP Server
+
+Instalasi SFTPD.
+
+**apt-get install proftpd**
+
+Pilih “stand alone” ketika muncul pilihan saat installasi. Setelah terinstall, pastikan kita sudah masuk sebagai akun **root**, edit file **/etc/proftpd/proftpd.conf**. 
+Ubah ServerName dengan domain atau IP Server.
+
+**ServerName "domain/IP"**
+
+Hilangkan **#** pada DefaultRoot. Sesudah itu save konfigurasinya dengan **ctrl+x** kemudian **y** dan **enter**. 
+
+
