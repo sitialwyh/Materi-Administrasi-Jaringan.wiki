@@ -1,3 +1,5 @@
+_Siti Alawiyah, D11161063_
+
 ## Konsep Remote Connection
 
 Remote Desktop adalah salah satu aplikasi remote akses yang dapat memonitor kegiatan orang lain atau memonitor sebuah kinerja server dari jarak jauh.
