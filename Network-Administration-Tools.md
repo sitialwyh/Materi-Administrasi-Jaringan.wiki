@@ -1,5 +1,4 @@
-Hello, My name is Siti Alawiyah
-NIM D11161063
+_Siti Alawiyah, D11161063_
 
 **Pengertian Administrasi Jaringan**
 
